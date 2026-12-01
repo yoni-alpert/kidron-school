@@ -160,6 +160,10 @@ body.l-he .yv-hero .wrap{justify-content:flex-start}
 .yv-partner img{width:56px;height:56px;border-radius:50%}
 .yv-ehlogo{width:96px;height:96px;border-radius:50%;float:inline-end;margin:4px 0 10px 16px}
 body.l-he .yv-ehlogo{margin:4px 16px 10px 0}
+.yv-give{margin-top:34px;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:24px 24px 14px;max-width:760px;margin-inline:auto}
+.yv-give h3{margin:0 0 12px}
+.yv-give iframe{display:block;width:100%;min-height:557px;border:0}
+.yv-alt{font-size:.92rem;color:var(--ink-2);margin:12px 0 0}
 .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
 .tiers div{background:var(--paper);border-radius:14px;padding:18px 14px;text-align:center;border-top:4px solid var(--sand)}
 .tiers b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--earth)}
@@ -465,10 +469,9 @@ footer small{opacity:.7}
         <div id="yvLeft">כבר בחצי הדרך – נותרו ₪20,000</div>
       </div>
       <div class="bar"><i id="yvBar"></i></div>
-      <a class="btn btn-primary" id="yvDonate" href="#" data-placeholder><span class="he">לתרומה ב-JGive</span><span class="en">Donate on JGive</span></a>
+      <a class="btn btn-primary" id="yvDonate" href="#" data-placeholder><span class="he">לתרומה עכשיו</span><span class="en">Donate now</span></a>
       <span class="soon" id="yvSoon"><span class="he">דף התרומה ייפתח בקרוב</span><span class="en">The donation page opens soon</span></span>
       <div style="font-size:.9rem;color:var(--ink-2);margin-top:10px"><span class="he">התרומה מוכרת לצורכי מס בישראל, בארה״ב, בקנדה ובבריטניה, דרך עמותת לב אחד (ע״ר 580657344).</span><span class="en">Tax-deductible in Israel, the US, Canada and the UK, through Lev Echad (Reg. 580657344).</span></div>
-      <div id="yvEmbed"></div>
       <a class="yv-partner" href="https://www.instagram.com/even_hapina/" target="_blank" rel="noopener"><img src="img/logo-evenhapina.webp" alt="אבן הפינה · Even HaPina" width="56" height="56"><span><span class="he">בשיתוף מיזם אבן הפינה</span><span class="en">In partnership with Even HaPina</span></span></a>
     </div>
   </div>
@@ -523,7 +526,11 @@ footer small{opacity:.7}
         <div><b><span class="he">₪1,800</span><span class="en">$500</span></b><strong><span class="he">עין טובה</span><span class="en">Good Eye (“Ayin Tova”)</span></strong><span class="he">קורה בפרגולה</span><span class="en">A beam in the pergola</span></div>
         <div><b><span class="he">₪5,000</span><span class="en">$1,500</span></b><strong><span class="he">שותף מייסד</span><span class="en">Founding partner</span></strong><span class="he">אבן הזיכרון והשלט עם סיפורו של יובל</span><span class="en">The memorial stone and Yuval’s story sign</span></div>
       </div>
-      <p style="margin-top:28px"><a class="btn btn-primary yvDonate2" href="#" data-placeholder><span class="he">לתרומה</span><span class="en">Donate</span></a></p>
+      <div class="yv-give" id="yvGive">
+        <h3><span class="he">לתרומה</span><span class="en">Donate now</span></h3>
+        <div id="yvEmbed"></div>
+        <p class="yv-alt"><span class="he">מעדיפים לתרום ישירות ב-JGive?</span><span class="en">Prefer to give on JGive directly?</span> <a class="yvDonate2" href="#" data-placeholder><span class="he">לדף התרומה ב-JGive</span><span class="en">Open the JGive donation page</span></a></p>
+      </div>
     </div>
   </section>
 </div>
@@ -678,10 +685,10 @@ const PROJECTS=[
 const TAGN={env:['סביבה','Environment','green'],out:['למידת חוץ','Outdoors','blue'],com:['קהילה וזהות','Community','']};
 
 /* ---------- JGive for the Yuval corner: paste the JGive page link (and embed code, if Lev Echad provides one) ---------- */
-const JGIVE_YUVAL='';      /* e.g. https://www.jgive.com/new/he/ils/donation-targets/XXXXXX */
-const JGIVE_YUVAL_ID='';   /* JGive page number (the digits in the link) – turns on the live meter */
+const JGIVE_YUVAL={he:'https://www.jgive.com/new/he/ils/donation-targets/179470',en:'https://www.jgive.com/new/en/ils/donation-targets/179470'};
+const JGIVE_YUVAL_ID='179470';   /* JGive page number (the digits in the link) – turns on the live meter */
 const YUVAL_GOAL=40000, YUVAL_COMMITTED=20000; /* total goal; amount pledged outside JGive */
-const JGIVE_YUVAL_EMBED='';/* optional iframe embed code from JGive (charity area > Embed) */
+const JGIVE_YUVAL_EMBED={he:'https://www.jgive.com/new/he/ils/embeds/64a0aac7-9742-49c4-8ace-eacdc4b5f593',en:'https://www.jgive.com/new/en/ils/embeds/64a0aac7-9742-49c4-8ace-eacdc4b5f593'}; /* JGive smart donation window (domain approved by Lev Echad) */
 
 /* ---------- fundraising projects (edit here: goal / raised in ₪, link per project) ---------- */
 const FUND=[
@@ -760,11 +767,19 @@ function loadYuvalTotal(){
   }).catch(()=>{});
 }
 function wireYuval(){
-  document.querySelectorAll('#yvDonate, .yvDonate2').forEach(a=>{
-    if(JGIVE_YUVAL){a.href=JGIVE_YUVAL;a.target='_blank';a.rel='noopener';a.removeAttribute('data-placeholder');}
-  });
-  const soon=document.getElementById('yvSoon'); if(soon) soon.style.display=JGIVE_YUVAL?'none':'inline-block';
-  const em=document.getElementById('yvEmbed'); if(em&&JGIVE_YUVAL_EMBED&&!em.innerHTML){em.innerHTML=JGIVE_YUVAL_EMBED;em.style.marginTop='20px';}
+  const L=lang==='en'?'en':'he', link=JGIVE_YUVAL&&JGIVE_YUVAL[L];
+  document.querySelectorAll('.yvDonate2').forEach(a=>{ if(link){a.href=link;a.target='_blank';a.rel='noopener';a.removeAttribute('data-placeholder');} });
+  const btn=document.getElementById('yvDonate');
+  if(btn&&link){btn.removeAttribute('data-placeholder'); btn.href=link; btn.target='_blank'; btn.rel='noopener';
+    if(JGIVE_YUVAL_EMBED){btn.removeAttribute('target'); btn.onclick=e=>{e.preventDefault(); document.getElementById('yvGive').scrollIntoView({behavior:'smooth',block:'start'});};}}
+  const soon=document.getElementById('yvSoon'); if(soon) soon.style.display=link?'none':'inline-block';
+  const em=document.getElementById('yvEmbed'), src=JGIVE_YUVAL_EMBED&&JGIVE_YUVAL_EMBED[L];
+  if(em&&src&&em.dataset.lang!==L){
+    em.dataset.lang=L;
+    em.innerHTML='<iframe id="jgive-iframe" width="100%" height="557px" src="'+src+'" name="Jgive iframe" title="'+(L==='en'?'Donate – Yuval Nir Good Eye Corner (JGive)':'תרומה – פינת עין טובה לזכר יובל ניר (JGive)')+'" frameborder="0" scrolling="auto" allow="payment; clipboard-write" loading="lazy"></iframe>';
+    if(!document.getElementById('jgive-utm')){const s=document.createElement('script');s.id='jgive-utm';s.src='https://www.jgive.com/embed/embedding-utm.js';s.async=true;document.body.appendChild(s);}
+  }
+  const gv=document.getElementById('yvGive'); if(gv) gv.style.display=src?'':'none';
 }
 function renderCal(){
   document.getElementById('gradetabs').innerHTML=GRADES.map(g=>`<button data-g="${g.id}" class="${g.id===grade?'on':''}">${L(g)}</button>`).join('');
