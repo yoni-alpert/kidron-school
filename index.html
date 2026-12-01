@@ -825,6 +825,7 @@ document.getElementById('gradetabs').onclick=e=>{const b=e.target.closest('butto
 document.addEventListener('click',e=>{if(e.target.closest('[data-placeholder]'))e.preventDefault();});
 window.addEventListener('hashchange',route);
 let saved='he';try{saved=localStorage.getItem('kidron-lang')||'he'}catch(e){}
+const qlang=new URLSearchParams(location.search).get('lang'); if(qlang==='en'||qlang==='he') saved=qlang; /* ?lang=en for links shared with English speakers */
 setLang(saved); route(); loadYuvalTotal(); loadFx();
 </script>
 </body>
