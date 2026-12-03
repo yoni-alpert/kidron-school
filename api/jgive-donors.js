@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
     return res.status(200).json({
       donations: list.map(d => ({
-        name: d.name ? String(d.name).slice(0, 80) : null,
+        name: d.name ? String(d.name).replace(/\s+/g, ' ').trim().slice(0, 80) : null,
         amount: d.humanizedAmount || '',
         at: d.completedAt || null,
         comment: d.comment ? String(d.comment).slice(0, 200) : ''
