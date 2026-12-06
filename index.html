@@ -806,15 +806,21 @@ function renderDonors(){
     :`<li><p class="first">${en?'Be the first to give in Yuval’s memory.':'היו הראשונים לתרום לזכרו של יובל.'}</p></li>`;
   box.hidden=false;
 }
+let YV_SNAP=null; /* fallback when JGive blocks the live lookup: last known numbers in /yuval-data.json */
+function yvSnapshot(){ if(!YV_SNAP) YV_SNAP=fetch('/yuval-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null); return YV_SNAP; }
 function loadDonors(){
   if(!JGIVE_YUVAL_ID) return;
-  fetch('/api/jgive-donors?id='+encodeURIComponent(JGIVE_YUVAL_ID)).then(r=>r.ok?r.json():null).then(d=>{ if(d&&Array.isArray(d.donations)){YV_DONORS=d.donations; renderDonors();} }).catch(()=>{});
+  fetch('/api/jgive-donors?id='+encodeURIComponent(JGIVE_YUVAL_ID)).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    if(d&&Array.isArray(d.donations)){YV_DONORS=d.donations; renderDonors(); return;}
+    yvSnapshot().then(s=>{ if(s&&Array.isArray(s.donations)){YV_DONORS=s.donations; renderDonors();} });
+  });
 }
 function loadYuvalTotal(){
   if(!JGIVE_YUVAL_ID) return;
-  fetch('/api/jgive?id='+encodeURIComponent(JGIVE_YUVAL_ID)).then(r=>r.ok?r.json():null).then(d=>{
-    if(d&&typeof d.raised==='number'){setYuvalMeter(YUVAL_COMMITTED+d.raised);renderFund();}
-  }).catch(()=>{});
+  fetch('/api/jgive?id='+encodeURIComponent(JGIVE_YUVAL_ID)).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    if(d&&typeof d.raised==='number'){setYuvalMeter(YUVAL_COMMITTED+d.raised);renderFund();return;}
+    yvSnapshot().then(s=>{ if(s&&typeof s.raised==='number'){setYuvalMeter(YUVAL_COMMITTED+s.raised);renderFund();} });
+  });
 }
 function wireYuval(){
   const L=lang==='en'?'en':'he', link=JGIVE_YUVAL&&JGIVE_YUVAL[L];
