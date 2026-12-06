@@ -1,7 +1,8 @@
 {
-  "updated": "2026-12-06T08:00:00+02:00",
-  "raised": 5295,
+  "updated": "2026-12-06T23:03:00+02:00",
+  "raised": 6940,
   "donations": [
+    {"name": "Avi Alpert", "amount": "$500", "at": "2026-12-06T18:03:35Z", "comment": ""},
     {"name": "Marlene Marmor", "amount": "$50", "at": "2026-12-04T02:19:53Z", "comment": ""},
     {"name": "Jeffrey Benkoe", "amount": "$72", "at": "2026-12-04T02:00:21Z", "comment": ""},
     {"name": "Jonathan Gdanski", "amount": "$1,500", "at": "2026-12-03T12:15:12Z", "comment": ""}
