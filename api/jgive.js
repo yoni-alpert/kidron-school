@@ -13,7 +13,8 @@ export default async function handler(req, res) {
         variables: { id }
       })
     });
-    const j = await r.json();
+    const txt = await r.text();
+    let j; try { j = JSON.parse(txt); } catch (e) { throw new Error('upstream ' + r.status + ': ' + txt.slice(0, 160)); }
     const d = j && j.data && j.data.donationTarget;
     if (!d) throw new Error('not found');
     const s = d.donationTargetSummary || {};
@@ -26,6 +27,6 @@ export default async function handler(req, res) {
     });
   } catch (e) {
     res.setHeader('Cache-Control', 'public, s-maxage=60');
-    return res.status(502).json({ error: 'jgive unavailable' });
+    return res.status(502).json({ error: 'jgive unavailable', detail: String(e.message || e).slice(0, 240) });
   }
 }
