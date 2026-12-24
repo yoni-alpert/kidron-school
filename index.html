@@ -112,6 +112,7 @@ section{padding:84px 0}
 .grid-proj{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .card .im{aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.card .im.ico{background:linear-gradient(135deg,var(--sky),var(--sand) 60%,var(--ochre));display:grid;place-items:center;font-size:4rem}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .im img{transform:scale(1.04)}
 .card .bd{padding:20px 22px 24px}
@@ -414,8 +415,12 @@ footer small{opacity:.7}
       <div>
         <span class="eyebrow"><span class="he">על השם</span><span class="en">Our name</span></span>
         <h2><span class="he">למה ״קדרון״?</span><span class="en">Why “Kidron”?</span></h2>
-        <p class="he">את השם בחרה הקהילה כולה בהצבעה בקיץ תשפ״ה. נחל קדרון יורד מירושלים אל ים המלח ועובר ממש לידנו. בשנים גשומות זרמו בו מים, והילדים השיטו עליו סירות נייר. האתגר שלנו הוא לגלות את האור החבוי בנחל – ואולי עוד נראה ילדים משיטים בו סירות.</p>
-        <p class="en">The whole community chose the name in a vote in the summer of 2025. Nachal Kidron runs from Jerusalem down to the Dead Sea, right past us. In rainy years it once flowed, and children floated paper boats on it. Our challenge is to discover the light hidden in the stream – and maybe one day children will float boats on it again.</p>
+        <p class="he">את השם בחרה הקהילה כולה בהצבעה בקיץ תשפ״ה. נחל קדרון יורד מירושלים אל ים המלח ונשפך אליו ממש מתחת לאבנת.</p>
+        <p class="he">זהו נחל שדורש תיקון כפול. כיום זורמים בו מי ביוב ממזרח ירושלים, וזה גם הנחל שבו בן מרד באביו: כשאבשלום מרד בדוד, ברח דוד דרכו מירושלים אל עבר הירדן.</p>
+        <p class="he">גם התיקון שאנחנו מבקשים לעשות הוא כפול: תיקון פיזי, של חיבור לאדמה וניקיון הנחל, ותיקון פנימי, שבו היחסים בין ילדים להוריהם הם יחסים של תיקון ולא רק של מרד ושבירה. האתגר שלנו הוא לגלות את האור החבוי בנחל.</p>
+        <p class="en">The whole community chose the name in a vote in the summer of 2025. Nachal Kidron runs from Jerusalem down to the Dead Sea and meets it just below Ovnat.</p>
+        <p class="en">It is a stream in need of a double repair, a tikkun. Today it carries sewage from eastern Jerusalem. It is also where a son rebelled against his father: when Absalom rose up against David, David fled Jerusalem through the Kidron toward the Jordan.</p>
+        <p class="en">The repair we hope to make is double too: a physical one, connecting to the land and cleaning the stream, and an inner one, where children and their parents build relationships of repair, not only of rebellion and rupture. Our challenge is to discover the light hidden in the stream.</p>
       </div>
     </div>
   </section>
@@ -713,7 +718,9 @@ const PROJECTS=[
  {img:'stonetree',tag:'com',he:['עץ האבנים','כל ילד וכל משפחה ציירו אבן במפגש פתיחת השנה הראשונה, ויחד הן הפכו לעץ שמקבל את פני כל מי שנכנס.'],en:['The stone tree','At our very first opening night, every child and family painted a stone – together they became the tree that greets everyone at the gate.'],when:'2025'},
  {img:'cleanup',tag:'env',he:['ניקיון נחל קדרון','יצאנו אל הנחל שעל שמו נקרא בית הספר ואספנו שקים של פסולת. דואגים לבית שלנו.'],en:['Cleaning up Nachal Kidron','We hiked into the stream our school is named for and hauled out bags of trash. Taking care of home.'],when:'2025–26'},
  {img:'circle',tag:'out',he:['יום מדבר','פעם בשבוע הכיתה עוברת אל הנוף: מעגל פתיחה מול ים המלח, הליכה, חקר ומשחק.'],en:['Desert Day','Once a week the classroom moves outside: an opening circle facing the Dead Sea, then hiking, exploring and play.'],when:'Weekly'},
- {img:'tsukim',tag:'out',he:['עיינות צוקים ועין פשחה','טיולים לשמורת הטבע הסמוכה – ללמוד על מים, צמחייה וחיים במדבר, ולהשתכשך.'],en:['Einot Tzukim & Ein Feshkha','Trips to the nature reserve next door to learn about water, plants and desert life – and to splash.'],when:'2025–26'},
+ {img:'tsukim',tag:'out',he:['עיינות צוקים (עין פשחה)','טיולים לשמורת הטבע הסמוכה – ללמוד על מים, צמחייה וחיים במדבר, ולהשתכשך.'],en:['Einot Tzukim (Ein Feshkha)','Trips to the nature reserve next door to learn about water, plants and desert life – and to splash.'],when:'2025–26'},
+ {img:'masik',tag:'out',he:['יוצאים למסיק','לקראת חודש כסלו וחג האורים יצאנו למסיק זיתים בחוות הרועה העברי, ליד כפר אדומים.'],en:['Olive harvest','Ahead of Kislev and Chanukah, we went olive picking at the HaRoeh HaIvri farm near Kfar Adumim.'],when:'2026'},
+ {img:null,icon:'🎾',tag:'out',he:['ספורט בקדרון','יום ספורט משותף עם בית ספר מגילות בקליה, ויציאה למרכז הטניס בירושלים למשחקי טניס, סקווש ופיקל בול.'],en:['Sports at Kidron','A shared sports day with the Megilot school in Kalia, and a trip to the Jerusalem Tennis Center for tennis, squash and pickleball.'],when:'2026'},
  {img:'elections',tag:'com',he:['בחירות בכיתה ג׳','כיתה ג׳ הקימה קלפי משלה ולמדה על דמוקרטיה, ובמקביל סבים וסבתות הגיעו לספר את סיפורי העלייה שלהם.'],en:['Grade 3 elections','Grade 3 set up its own ballot box to learn about democracy, while grandparents visited to tell their aliyah stories.'],when:'2026'},
  {img:'library',tag:'com',he:['ביקור בספרייה','במסגרת לימודי התורה והספר ביקרו הילדים בספרייה פרטית של הרב דני שפרבר וגם בספרייה הלאומית בירושלים.'],en:['Visiting great libraries','As part of their Torah and book studies, the children visited Rabbi Dani Sperber’s private library and the National Library in Jerusalem.'],when:'2026'},
  {img:'selichot',tag:'com',he:['מסע סליחות','לפנות בוקר, לפני ראש השנה, יוצאים הורים וילדים לטיילת הקדרון: מדורה, תה, שירת סליחות ותפילה עם הזריחה.'],en:['Selichot journey','Before dawn, ahead of Rosh Hashana, families walk the Kidron promenade together: a campfire, tea, Selichot songs and prayer at sunrise.'],when:'2025, 2026'},
@@ -761,7 +768,7 @@ const L=(o)=>lang==='he'?o.he:o.en;
 function renderProjects(f='all'){
   const g=document.getElementById('projgrid');
   g.innerHTML=PROJECTS.filter(p=>f==='all'||p.tag===f).map(p=>{const t=TAGN[p.tag];return `
-  <article class="card"><div class="im"><img src="img/${p.img}.webp" alt="" loading="lazy"></div>
+  <article class="card"><div class="im${p.img?'':' ico'}">${p.img?`<img src="img/${p.img}.webp" alt="" loading="lazy">`:p.icon}</div>
   <div class="bd"><span class="chip ${t[2]}">${lang==='he'?t[0]:t[1]}</span><span class="chip">${p.when}</span>
   <h3>${p[lang][0]}</h3><p style="margin:0">${p[lang][1]}</p></div></article>`}).join('');
 }
